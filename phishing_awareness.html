@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Awareness Training | CodeAlpha</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#e6edf3;overflow:hidden;}
+.slide{display:none;width:100vw;height:100vh;padding:40px;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;}
+.slide.active{display:flex;}
+.slide-num{position:absolute;top:20px;right:30px;font-size:14px;color:#8b949e;}
+.logo{position:absolute;top:20px;left:30px;font-size:16px;font-weight:700;color:#58a6ff;letter-spacing:2px;}
+h1{font-size:3rem;font-weight:800;margin-bottom:20px;}
+h2{font-size:2rem;font-weight:700;margin-bottom:20px;}
+p{font-size:1.1rem;line-height:1.8;color:#c9d1d9;max-width:800px;margin:8px auto;}
+.subtitle{font-size:1.2rem;color:#8b949e;margin-bottom:30px;}
+.badge{display:inline-block;background:#21262d;border:1px solid #30363d;border-radius:6px;padding:6px 14px;font-size:13px;color:#58a6ff;margin:4px;}
+.cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;max-width:900px;}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px;flex:1;min-width:180px;max-width:240px;text-align:left;}
+.card h3{font-size:0.95rem;margin-bottom:8px;color:#f0f6fc;}
+.card p{font-size:0.85rem;color:#8b949e;}
+.card .icon{font-size:1.8rem;margin-bottom:8px;}
+.red{color:#f85149;} .green{color:#3fb950;} .yellow{color:#e3b341;} .blue{color:#58a6ff;}
+.email-box{background:#161b22;border:1px solid #f85149;border-radius:12px;padding:20px;max-width:640px;text-align:left;margin:16px auto;}
+.email-header{border-bottom:1px solid #30363d;padding-bottom:10px;margin-bottom:14px;}
+.email-header div{font-size:0.88rem;margin:3px 0;}
+.email-body{font-size:0.9rem;line-height:1.8;color:#c9d1d9;}
+.wtag{display:inline-block;background:#3d1f1f;border:1px solid #f85149;color:#f85149;border-radius:4px;font-size:10px;padding:1px 6px;margin-left:6px;font-weight:700;}
+.tips{display:flex;flex-direction:column;gap:10px;max-width:680px;margin:16px auto;text-align:left;}
+.tip{display:flex;align-items:flex-start;gap:12px;background:#161b22;border:1px solid #30363d;border-radius:10px;padding:14px;}
+.tip .num{background:#238636;color:white;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.tip .text h4{font-size:0.9rem;margin-bottom:3px;color:#f0f6fc;}
+.tip .text p{font-size:0.82rem;color:#8b949e;}
+.quiz-area{max-width:680px;width:100%;}
+.question{font-size:1.2rem;font-weight:600;margin-bottom:20px;color:#f0f6fc;}
+.options{display:flex;flex-direction:column;gap:10px;}
+.opt{background:#161b22;border:2px solid #30363d;border-radius:10px;padding:14px 18px;cursor:pointer;text-align:left;font-size:0.95rem;color:#c9d1d9;transition:all 0.2s;}
+.opt:hover{border-color:#58a6ff;background:#1c2128;}
+.opt.correct{border-color:#3fb950;background:#122117;color:#3fb950;}
+.opt.wrong{border-color:#f85149;background:#1f1117;color:#f85149;}
+.quiz-feedback{margin-top:14px;font-size:0.95rem;min-height:22px;font-weight:600;}
+.progress-bar{position:absolute;bottom:0;left:0;height:4px;background:#238636;transition:width 0.5s;}
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:14px;z-index:100;}
+.nav button{background:#238636;color:white;border:none;border-radius:8px;padding:11px 26px;font-size:14px;font-weight:600;cursor:pointer;}
+.nav button:hover{background:#2ea043;}
+.nav button:disabled{background:#21262d;color:#484f58;cursor:default;}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:680px;margin:16px auto;}
+.stat-box{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:18px;text-align:center;}
+.stat-box .num{font-size:2.2rem;font-weight:800;}
+.stat-box .label{font-size:0.8rem;color:#8b949e;margin-top:4px;}
+.final-score{font-size:3.5rem;font-weight:900;margin:16px 0;}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;}
+ul.checklist{list-style:none;text-align:left;max-width:560px;margin:14px auto;}
+ul.checklist li{padding:7px 0;border-bottom:1px solid #21262d;font-size:0.9rem;color:#c9d1d9;}
+ul.checklist li::before{content:"✅ ";}
+</style>
+</head>
+<body>
+<div class="slide active" style="background:linear-gradient(135deg,#0d1117,#161b22)">
+  <div class="logo">CodeAlpha</div><div class="slide-num">1 / 10</div>
+  <div style="font-size:3.5rem;margin-bottom:16px">🎣</div>
+  <h1 style="background:linear-gradient(90deg,#58a6ff,#3fb950);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Phishing Awareness</h1>
+  <p class="subtitle">Training Module — CodeAlpha Cybersecurity Internship — Task 2</p>
+  <p>Learn to recognize, avoid, and report phishing attacks before they compromise you or your organization.</p>
+  <div class="tag-row" style="margin-top:24px"><span class="badge">🕐 ~5 min</span><span class="badge">📊 10 Slides</span><span class="badge">🧠 Quiz Included</span><span class="badge">🔐 Task 2</span></div>
+  <div class="progress-bar" style="width:10%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">2 / 10</div>
+  <h2>What is <span class="red">Phishing</span>?</h2>
+  <p>Phishing is a <strong>social engineering attack</strong> where criminals impersonate trusted entities to trick victims into revealing credentials or clicking malicious links.</p>
+  <div class="cards" style="margin-top:24px">
+    <div class="card"><div class="icon">📧</div><h3>Email Phishing</h3><p>Mass emails mimicking trusted brands to harvest credentials.</p></div>
+    <div class="card"><div class="icon">📱</div><h3>Smishing</h3><p>SMS-based phishing. "Your package is delayed, click here."</p></div>
+    <div class="card"><div class="icon">📞</div><h3>Vishing</h3><p>Voice call phishing. Fake IRS, bank, or tech support calls.</p></div>
+    <div class="card"><div class="icon">🎯</div><h3>Spear Phishing</h3><p>Targeted attacks using personal info to appear credible.</p></div>
+    <div class="card"><div class="icon">🐋</div><h3>Whaling</h3><p>Targeting high-level executives (CEO, CFO).</p></div>
+  </div>
+  <div class="progress-bar" style="width:20%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">3 / 10</div>
+  <h2>📊 The Scale of the Problem</h2>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="num red">3.4B</div><div class="label">Phishing emails sent per day</div></div>
+    <div class="stat-box"><div class="num yellow">36%</div><div class="label">Of breaches involve phishing</div></div>
+    <div class="stat-box"><div class="num red">$17,700</div><div class="label">Lost per minute globally</div></div>
+    <div class="stat-box"><div class="num yellow">97%</div><div class="label">Users can't spot phishing emails</div></div>
+    <div class="stat-box"><div class="num red">1.5M</div><div class="label">New phishing sites monthly</div></div>
+    <div class="stat-box"><div class="num green">90%</div><div class="label">Attacks preventable with awareness</div></div>
+  </div>
+  <p style="margin-top:16px;font-size:0.85rem;color:#8b949e">Sources: FBI IC3, Verizon DBIR, APWG</p>
+  <div class="progress-bar" style="width:30%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">4 / 10</div>
+  <h2>🔍 Anatomy of a Phishing Email</h2>
+  <div class="email-box">
+    <div class="email-header">
+      <div><strong>From:</strong> security@paypa1.com <span class="wtag">FAKE DOMAIN</span></div>
+      <div><strong>To:</strong> you@company.com</div>
+      <div><strong>Subject:</strong> ⚠️ Urgent: Your account will be suspended! <span class="wtag">URGENCY</span></div>
+    </div>
+    <div class="email-body">
+      <p>Dear Customer, <span class="wtag">GENERIC GREETING</span></p><br>
+      <p>We detected <strong>suspicious activity</strong> on your PayPal account. Your account will be <span class="red">permanently suspended within 24 hours</span> unless you verify immediately. <span class="wtag">FEAR TACTIC</span></p><br>
+      <p>👉 <span class="red" style="text-decoration:underline">http://paypa1-secure.xyz/login</span> <span class="wtag">FAKE URL</span></p><br>
+      <p>PayPal Security Team</p>
+    </div>
+  </div>
+  <div class="progress-bar" style="width:40%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">5 / 10</div>
+  <h2>🚩 How to Spot Phishing</h2>
+  <div class="cards">
+    <div class="card"><div class="icon">🔤</div><h3 class="red">Misspelled Domain</h3><p>paypa1.com, arnazon.com — subtle character swaps.</p></div>
+    <div class="card"><div class="icon">⚡</div><h3 class="yellow">Urgency and Fear</h3><p>"Act NOW or your account will be deleted in 24 hours!"</p></div>
+    <div class="card"><div class="icon">👤</div><h3 class="red">Generic Greeting</h3><p>"Dear Customer" — real companies use your actual name.</p></div>
+    <div class="card"><div class="icon">🔗</div><h3 class="red">Suspicious Links</h3><p>Hover before clicking. URL does not match sender domain.</p></div>
+    <div class="card"><div class="icon">📎</div><h3 class="yellow">Unexpected Attachments</h3><p>.exe, .zip, .docm files from unknown senders.</p></div>
+    <div class="card"><div class="icon">💸</div><h3 class="red">Requests for Info</h3><p>Legit companies never ask for passwords via email.</p></div>
+  </div>
+  <div class="progress-bar" style="width:50%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">6 / 10</div>
+  <h2>📰 Real-World Phishing Attacks</h2>
+  <div class="cards">
+    <div class="card" style="max-width:320px"><div class="icon">🐦</div><h3>Twitter 2020 — $120K</h3><p>Phone-based spear phishing tricked Twitter employees. High-profile accounts (Obama, Musk) were compromised for Bitcoin scam.</p></div>
+    <div class="card" style="max-width:320px"><div class="icon">🏦</div><h3>Bangladesh Bank 2016 — $81M</h3><p>Phishing emails gave hackers access to SWIFT banking system. $81 million transferred before stopped.</p></div>
+    <div class="card" style="max-width:320px"><div class="icon">🏢</div><h3>Ubiquiti 2015 — $46.7M</h3><p>Finance staff received spoofed executive emails authorizing fraudulent wire transfers. Classic BEC attack.</p></div>
+  </div>
+  <div class="progress-bar" style="width:60%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">7 / 10</div>
+  <h2>🧠 Social Engineering Tactics</h2>
+  <div class="cards">
+    <div class="card"><div class="icon">😰</div><h3>Fear and Urgency</h3><p>"Your account is compromised! Verify NOW or lose access forever."</p></div>
+    <div class="card"><div class="icon">🏆</div><h3>Authority</h3><p>Impersonate CEO, IT department, government agencies, or banks.</p></div>
+    <div class="card"><div class="icon">🎁</div><h3>Greed / Reward</h3><p>"You won! Click to claim your $1,000 gift card right now!"</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Reciprocity</h3><p>Offer fake help or free services in exchange for credentials.</p></div>
+    <div class="card"><div class="icon">👥</div><h3>Social Proof</h3><p>"10,000 users already updated. Do not be left behind!"</p></div>
+    <div class="card"><div class="icon">🕐</div><h3>Scarcity</h3><p>"Only 2 spots left! Register before midnight to get the deal."</p></div>
+  </div>
+  <div class="progress-bar" style="width:70%"></div>
+</div>
+<div class="slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">8 / 10</div>
+  <h2>🛡️ Best Practices to Stay Safe</h2>
+  <div class="tips">
+    <div class="tip"><div class="num">1</div><div class="text"><h4>Verify Before You Click</h4><p>Hover over links to see real URL. Type addresses directly into browser instead of clicking links in email.</p></div></div>
+    <div class="tip"><div class="num">2</div><div class="text"><h4>Enable Multi-Factor Authentication (MFA)</h4><p>Even if your password is stolen, MFA blocks 99.9% of account takeover attacks.</p></div></div>
+    <div class="tip"><div class="num">3</div><div class="text"><h4>Never Share Credentials via Email</h4><p>No legitimate organization will ask for your password, OTP, or card details via email or phone.</p></div></div>
+    <div class="tip"><div class="num">4</div><div class="text"><h4>Use a Password Manager</h4><p>Strong unique passwords per site. Password managers auto-fill only on legitimate matching domains.</p></div></div>
+    <div class="tip"><div class="num">5</div><div class="text"><h4>Report Suspicious Emails</h4><p>Use Report Phishing in your email client. This helps protect everyone in your organization.</p></div></div>
+    <div class="tip"><div class="num">6</div><div class="text"><h4>Keep Software Updated</h4><p>Outdated browsers and OS are exploited by phishing kits. Enable automatic updates always.</p></div></div>
+  </div>
+  <div class="progress-bar" style="width:80%"></div>
+</div>
+<div class="slide" id="quiz-slide" style="background:#0d1117">
+  <div class="logo">CodeAlpha</div><div class="slide-num">9 / 10</div>
+  <h2>🧠 Quick Knowledge Check</h2>
+  <div class="quiz-area" id="quiz-area">
+    <div class="question" id="q-text">Loading...</div>
+    <div class="options" id="q-options"></div>
+    <div class="quiz-feedback" id="q-feedback"></div>
+    <div style="margin-top:14px;font-size:13px;color:#8b949e" id="q-counter"></div>
+  </div>
+  <div class="progress-bar" style="width:90%"></div>
+</div>
+<div class="slide" id="final-slide" style="background:linear-gradient(135deg,#0d1117,#161b22)">
+  <div class="logo">CodeAlpha</div><div class="slide-num">10 / 10</div>
+  <div style="font-size:3rem">🏆</div>
+  <h2>Training <span class="green">Complete!</span></h2>
+  <p>Your Quiz Score: <span class="final-score green" id="final-score">-</span></p>
+  <ul class="checklist">
+    <li>You know the different types of phishing attacks</li>
+    <li>You can identify red flags in suspicious emails</li>
+    <li>You understand social engineering tactics</li>
+    <li>You know best practices to stay protected</li>
+    <li>You are ready to report phishing attempts</li>
+  </ul>
+  <div class="tag-row" style="margin-top:16px"><span class="badge blue">🔐 Stay Skeptical</span><span class="badge blue">🧠 Think Before Click</span><span class="badge blue">📢 Always Report</span></div>
+  <p style="margin-top:16px;font-size:0.85rem;color:#8b949e">CodeAlpha Cybersecurity Internship — Task 2: Phishing Awareness Training</p>
+  <div class="progress-bar" style="width:100%"></div>
+</div>
+<div class="nav">
+  <button id="prev-btn" onclick="changeSlide(-1)" disabled>◀ Prev</button>
+  <button id="next-btn" onclick="changeSlide(1)">Next ▶</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide');
+let current=0,quizScore=0,quizDone=false,qIdx=0;
+const questions=[
+  {q:"Which of the following is a red flag in an email?",opts:["Email uses your full name","Sender domain is paypa1.com instead of paypal.com","Email arrives in the morning","Email has a company logo"],ans:1,exp:"Correct! Misspelled domains like paypa1.com are a classic phishing technique."},
+  {q:"What should you do when you receive an unexpected attachment from an unknown sender?",opts:["Open it immediately","Forward it to colleagues","Delete it and report as phishing","Save it for later"],ans:2,exp:"Correct! Always delete and report unexpected attachments. Never open them."},
+  {q:"Which attack type specifically targets high-level executives like CEOs?",opts:["Smishing","Spear Phishing","Whaling","Vishing"],ans:2,exp:"Correct! Whaling targets high-value individuals like executives."},
+  {q:"An email says Your account will be deleted in 24 hours! This is an example of:",opts:["Authority tactic","Urgency/Fear tactic","Reciprocity tactic","Social proof"],ans:1,exp:"Correct! Creating urgency and fear is the most common phishing manipulation tactic."},
+  {q:"What is the BEST way to verify if a link is safe before clicking?",opts:["Click and see what happens","Call the sender","Hover over the link to preview the real URL","Copy paste into Google"],ans:2,exp:"Correct! Hovering over a link reveals the actual destination URL without clicking."},
+];
+function loadQuestion(){
+  if(qIdx>=questions.length){quizDone=true;document.getElementById('q-text').textContent='Quiz Complete! Score: '+quizScore+'/'+questions.length;document.getElementById('q-options').innerHTML='';document.getElementById('q-feedback').textContent='';document.getElementById('q-counter').textContent='';document.getElementById('final-score').textContent=quizScore+'/'+questions.length;return;}
+  const q=questions[qIdx];
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-counter').textContent='Question '+(qIdx+1)+' of '+questions.length;
+  document.getElementById('q-feedback').textContent='';
+  const opts=document.getElementById('q-options');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('div');b.className='opt';b.textContent=o;b.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.onclick=null);if(i===q.ans){b.classList.add('correct');quizScore++;document.getElementById('q-feedback').innerHTML='<span style="color:#3fb950">✅ '+q.exp+'</span>';}else{b.classList.add('wrong');document.querySelectorAll('.opt')[q.ans].classList.add('correct');document.getElementById('q-feedback').innerHTML='<span style="color:#f85149">❌ '+q.exp+'</span>';}qIdx++;setTimeout(loadQuestion,2000);};opts.appendChild(b);});
+}
+function changeSlide(d){slides[current].classList.remove('active');current=Math.max(0,Math.min(slides.length-1,current+d));slides[current].classList.add('active');document.getElementById('prev-btn').disabled=current===0;document.getElementById('next-btn').disabled=current===slides.length-1;if(current===8&&!quizDone)loadQuestion();}
+</script>
+</body>
+</html>
